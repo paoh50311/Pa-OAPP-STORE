@@ -123,6 +123,34 @@ if(oldName){
 document.getElementById('username').value=oldName;
 document.getElementById('welcome').innerText='Welcome, '+oldName+'!';
 }
-</script>
+</script>const storeUrl = "https://paoh50311.github.io/Pa-OAPP-STORE/store.html";
+
+function shareStore() {
+  if (navigator.share) {
+    navigator.share({
+      title: "PA.O APP STORE",
+      text: "Visit PA.O APP STORE",
+      url: storeUrl
+    });
+  } else {
+    copyStoreLink();
+  }
+}
+
+function shareFacebook() {
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(storeUrl));
+}
+
+function shareTelegram() {
+  window.open("https://t.me/share/url?url=" + encodeURIComponent(storeUrl) + "&text=" + encodeURIComponent("PA.O APP STORE"));
+}
+
+function copyStoreLink() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(storeUrl).then(() => alert("Link copied!"));
+  } else {
+    prompt("Copy link:", storeUrl);
+  }
+}
 </body>
 </html> 
