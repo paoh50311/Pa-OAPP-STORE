@@ -133,8 +133,7 @@ function copyStoreLink() {
       .catch(() => prompt("Copy this link:", link));
   } else {
     prompt("Copy this link:", link);
-  }
-}() {
+  {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(storeUrl).then(() => alert("Link copied!"));
   } else {
