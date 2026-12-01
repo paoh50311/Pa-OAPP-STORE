@@ -123,24 +123,9 @@ function shareFacebook() {
 function shareTelegram() {
   window.open("https://t.me/share/url?url=" + encodeURIComponent(storeUrl) + "&text=" + encodeURIComponent("PA.O APP STORE"));
 }
-
-function copyStoreLink()function copyStoreLink() {
-  prompt("PA.O APP STORE Link ကို Copy လုပ်ပါ", "https://paoh50311.github.io/Pa-OAPP-STORE/store.html");
-} {
-  const link = storeUrl;
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(link)
-      .then(() => alert("Link copied successfully!"))
-      .catch(() => prompt("Copy this link:", link));
-  } else {
-    prompt("Copy this link:", link);
-  {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(storeUrl).then(() => alert("Link copied!"));
-  } else {
-    prompt("Copy link:", storeUrl);
-  }
+function copyStoreLink() {
+  prompt("PA.O APP STORE Link ကို Copy လုပ်ပါ", storeUrl);
+}
 }
 function showPage(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
