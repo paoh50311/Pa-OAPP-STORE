@@ -102,29 +102,7 @@ a{color:#f5c451}
 </div>
 
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
-function search(q){
-document.querySelectorAll('.app').forEach(a=>{
-a.style.display=a.innerText.toLowerCase().includes(q.toLowerCase())?'':'none';
-});
-}
-function saveName(){
-let n=document.getElementById('username').value;
-if(n){
-localStorage.setItem('paoUser',n);
-document.getElementById('welcome').innerText='Welcome, '+n+'!';
-}
-}
-let oldName=localStorage.getItem('paoUser');
-if(oldName){
-document.getElementById('username').value=oldName;
-document.getElementById('welcome').innerText='Welcome, '+oldName+'!';
-}
-</script>
-  <script>const storeUrl = "https://paoh50311.github.io/Pa-OAPP-STORE/store.html";
+  const storeUrl = "https://paoh50311.github.io/Pa-OAPP-STORE/store.html";
 
 function shareStore() {
   if (navigator.share) {
@@ -153,6 +131,27 @@ function copyStoreLink() {
     prompt("Copy link:", storeUrl);
   }
 }
- <script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function search(q){
+document.querySelectorAll('.app').forEach(a=>{
+a.style.display=a.innerText.toLowerCase().includes(q.toLowerCase())?'':'none';
+});
+}
+function saveName(){
+let n=document.getElementById('username').value;
+if(n){
+localStorage.setItem('paoUser',n);
+document.getElementById('welcome').innerText='Welcome, '+n+'!';
+}
+}
+let oldName=localStorage.getItem('paoUser');
+if(oldName){
+document.getElementById('username').value=oldName;
+document.getElementById('welcome').innerText='Welcome, '+oldName+'!';
+}
+</script>
   </body>
 </html> 
