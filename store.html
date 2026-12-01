@@ -125,6 +125,16 @@ function shareTelegram() {
 }
 
 function copyStoreLink() {
+  const link = storeUrl;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(link)
+      .then(() => alert("Link copied successfully!"))
+      .catch(() => prompt("Copy this link:", link));
+  } else {
+    prompt("Copy this link:", link);
+  }
+}() {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(storeUrl).then(() => alert("Link copied!"));
   } else {
