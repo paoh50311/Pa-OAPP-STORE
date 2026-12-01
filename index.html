@@ -1,0 +1,92 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PA.O APP STORE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1020;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ background:#121a2d;
+ border-bottom:1px solid #26334c;
+}
+.logo{font-size:24px;font-weight:bold;color:#f5c451}
+.logo span{color:#fff}
+.subtitle{color:#aab5ca;font-size:13px;margin-top:7px}
+main{max-width:750px;margin:auto;padding:20px}
+.search{
+ width:100%;padding:15px;
+ border-radius:12px;border:1px solid #34415d;
+ background:#161f33;color:white;font-size:16px;
+}
+.section-title{margin:25px 0 15px;font-size:20px}
+.card{
+ background:#151e31;border:1px solid #283650;
+ border-radius:17px;padding:17px;margin-bottom:15px;
+ display:flex;gap:15px;align-items:center;
+}
+.app-icon{
+ width:76px;height:76px;border-radius:17px;
+ background:linear-gradient(135deg,#e7b948,#7b5a20);
+ display:flex;align-items:center;justify-content:center;
+ font-size:28px;flex-shrink:0;
+}
+.app-info{flex:1}
+.app-name{font-size:18px;font-weight:bold}
+.app-desc{font-size:13px;color:#aab5ca;margin-top:7px;line-height:1.5}
+.download{
+ display:inline-block;margin-top:12px;
+ background:#e9b949;color:#101827;
+ padding:10px 15px;border-radius:10px;
+ text-decoration:none;font-weight:bold;font-size:14px;
+}
+.tag{font-size:11px;color:#8ee2b7;margin-top:8px}
+footer{text-align:center;color:#8390a8;padding:30px 15px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PA.O <span>APP STORE</span></div>
+ <div class="subtitle">Discover • Download • Enjoy</div>
+</header>
+<main>
+ <input class="search" id="search" placeholder="Search apps..." oninput="searchApps()">
+ <h2 class="section-title">Featured App</h2>
+ <div class="card app" data-name="pa'o calendar calendar">
+  <div class="app-icon">📅</div>
+  <div class="app-info">
+   <div class="app-name">Pa'O Calendar</div>
+   <div class="app-desc">Offline calendar with multiple language options.</div>
+   <div class="tag">Android App</div>
+   <a class="download" href="https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk">DOWNLOAD</a>
+  </div>
+ </div>
+ <h2 class="section-title">More Apps</h2>
+ <div class="card app" data-name="more apps coming soon">
+  <div class="app-icon">📱</div>
+  <div class="app-info">
+   <div class="app-name">Coming Soon</div>
+   <div class="app-desc">New apps will be added here.</div>
+  </div>
+ </div>
+</main>
+<footer>PA.O APP STORE · Android Apps</footer>
+<script>
+function searchApps(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.app').forEach(card=>{
+  card.style.display=card.dataset.name.includes(q)?'flex':'none';
+ });
+}
+</script>
+</body>
+</html>
