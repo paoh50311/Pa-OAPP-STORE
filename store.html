@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PA.O APP STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#141d30}
+.logo{font-size:23px;font-weight:bold;color:#f5c451}
+p{color:#aab5ca}
+main{padding:16px;max-width:700px;margin:auto}
+input{width:100%;padding:13px;border-radius:12px;background:#192338;color:white;border:1px solid #34415d}
+.card{background:#151e31;border:1px solid #293650;border-radius:16px;padding:16px;margin:14px 0}
+button{background:#e9b949;color:#111827;border:0;border-radius:10px;padding:12px;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#141d30;display:flex;justify-content:space-around;padding:10px}
+.nav button{background:none;color:white;font-size:12px;padding:8px}
+.page{display:none}
+.page.active{display:block}
+.gallery{display:flex;gap:10px;overflow:auto;margin-top:12px}
+.gallery img{width:190px;height:340px;object-fit:cover;border-radius:12px}
+a{color:#f5c451}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PA.O APP STORE</div>
+<p>Discover • Download • Enjoy</p>
+</header>
+<main>
+<section id="home" class="page active">
+<h2>🏠 Home</h2>
+<input placeholder="Search Apps..." oninput="search(this.value)">
+<div class="card app">
+<h3>📅 Pa'O Calendar</h3>
+<p>Offline calendar with multiple language options.</p>
+<a href="https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk">
+<button>DOWNLOAD APK</button></a>
+<div class="gallery">
+<img src="images/IMG_20261201_160121.jpg">
+<img src="images/IMG_20261201_160136.jpg">
+<img src="images/IMG_20261201_160149.jpg">
+<img src="images/IMG_20261201_160201.jpg">
+<img src="images/IMG_20261201_160225.jpg">
+<img src="images/IMG_20261201_160242.jpg">
+</div>
+</div>
+</section>
+
+<section id="apps" class="page">
+<h2>📱 All Apps</h2>
+<div class="card app">
+<h3>Pa'O Calendar</h3>
+<p>Calendar App</p>
+<a href="https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk">Download</a>
+</div>
+</section>
+
+<section id="upload" class="page">
+<h2>⬆️ Developer Upload</h2>
+<div class="card">
+<p>Developer App Upload</p>
+<p>ဒီ Upload စနစ်ကို နောက်ပိုင်း Database နဲ့ ချိတ်ဆက်ပြီး အမှန်တကယ် App တင်နိုင်အောင် ပြုလုပ်မယ်။</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 My Profile</h2>
+<div class="card">
+<p>Username</p>
+<input id="username" placeholder="Enter your name">
+<br><br>
+<button onclick="saveName()">Save Profile</button>
+<h3 id="welcome">Welcome!</h3>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h2>⚙️ Settings</h2>
+<div class="card">
+<p>PA.O APP STORE</p>
+<p>Version 1.0</p>
+<p>Language: Myanmar / English</p>
+</div>
+</section>
+</main>
+
+<div class="nav">
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('apps')">📱 Apps</button>
+<button onclick="showPage('upload')">⬆️ Upload</button>
+<button onclick="showPage('profile')">👤 Profile</button>
+<button onclick="showPage('settings')">⚙️ Settings</button>
+</div>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function search(q){
+document.querySelectorAll('.app').forEach(a=>{
+a.style.display=a.innerText.toLowerCase().includes(q.toLowerCase())?'':'none';
+});
+}
+function saveName(){
+let n=document.getElementById('username').value;
+if(n){
+localStorage.setItem('paoUser',n);
+document.getElementById('welcome').innerText='Welcome, '+n+'!';
+}
+}
+let oldName=localStorage.getItem('paoUser');
+if(oldName){
+document.getElementById('username').value=oldName;
+document.getElementById('welcome').innerText='Welcome, '+oldName+'!';
+}
+</script>
+</body>
+</html>
