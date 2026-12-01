@@ -124,7 +124,9 @@ function shareTelegram() {
   window.open("https://t.me/share/url?url=" + encodeURIComponent(storeUrl) + "&text=" + encodeURIComponent("PA.O APP STORE"));
 }
 
-function copyStoreLink() {
+function copyStoreLink()function copyStoreLink() {
+  prompt("PA.O APP STORE Link ကို Copy လုပ်ပါ", "https://paoh50311.github.io/Pa-OAPP-STORE/store.html");
+} {
   const link = storeUrl;
 
   if (navigator.clipboard && window.isSecureContext) {
