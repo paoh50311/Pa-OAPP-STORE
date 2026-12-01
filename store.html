@@ -110,42 +110,57 @@ function shareStore() {
       title: "PA.O APP STORE",
       text: "Visit PA.O APP STORE",
       url: storeUrl
-    });
+    }).catch(() => {});
   } else {
     copyStoreLink();
   }
 }
 
 function shareFacebook() {
-  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(storeUrl));
+  window.open(
+    "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(storeUrl),
+    "_blank"
+  );
 }
 
 function shareTelegram() {
-  window.open("https://t.me/share/url?url=" + encodeURIComponent(storeUrl) + "&text=" + encodeURIComponent("PA.O APP STORE"));
+  window.open(
+    "https://t.me/share/url?url=" + encodeURIComponent(storeUrl) + "&text=" + encodeURIComponent("PA.O APP STORE"),
+    "_blank"
+  );
 }
+
 function copyStoreLink() {
   prompt("PA.O APP STORE Link ကို Copy လုပ်ပါ", storeUrl);
 }
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = document.getElementById(id);
+  if (page) page.classList.add("active");
 }
-function search(q){
-document.querySelectorAll('.app').forEach(a=>{
-a.style.display=a.innerText.toLowerCase().includes(q.toLowerCase())?'':'none';
-});
+
+function search(q) {
+  document.querySelectorAll(".app").forEach(a => {
+    a.style.display = a.innerText.toLowerCase().includes(q.toLowerCase()) ? "" : "none";
+  });
 }
-function saveName(){
-let n=document.getElementById('username').value;
-if(n){
-localStorage.setItem('paoUser',n);
-document.getElementById('welcome').innerText='Welcome, '+n+'!';
+
+function saveName() {
+  const input = document.getElementById("username");
+  const welcome = document.getElementById("welcome");
+  if (input && input.value) {
+    localStorage.setItem("paoUser", input.value);
+    if (welcome) welcome.innerText = "Welcome, " + input.value + "!";
+  }
 }
-}
-let oldName=localStorage.getItem('paoUser');
-if(oldName){
-document.getElementById('username').value=oldName;
-document.getElementById('welcome').innerText='Welcome, '+oldName+'!';
+
+const oldName = localStorage.getItem("paoUser");
+if (oldName) {
+  const input = document.getElementById("username");
+  const welcome = document.getElementById("welcome");
+  if (input) input.value = oldName;
+  if (welcome) welcome.innerText = "Welcome, " + oldName + "!";
 }
 </script>
   </body>
