@@ -82,6 +82,7 @@ const firebaseConfig = {apiKey: "...",
   appId: "YOUR_APP_ID"
 };
 
+
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 
@@ -93,15 +94,27 @@ function adminLogin() {
   message.textContent = "Logging in...";
 
   auth.signInWithEmailAndPassword(email, password)
+    .then(userCredential => {
+      message.textContent = "Login အောင်မြင်ပါပြီ!";
+    })
     .catch(error => {
       message.textContent = "Login မအောင်မြင်ပါ: " + error.message;
     });
 }
 
 auth.onAuthStateChanged(user => {
-  document.getElementById("loginBox").hidden = !!user;
-  document.getElementById("dashboard").hidden = !user;
+  const loginBox = document.getElementById("loginBox");
+  const dashboard = document.getElementById("dashboard");
+
+  if (user) {
+    loginBox.hidden = true;
+    dashboard.hidden = false;
+  } else {
+    loginBox.hidden = false;
+    dashboard.hidden = true;
+  }
 });
+ 
 </script>
  
 <body>
