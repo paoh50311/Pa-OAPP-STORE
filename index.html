@@ -616,64 +616,116 @@
 </footer>
 
 <script>
-  let currentCategory = 'all';
+ 
+let currentCategory = 'all';
 
-  function toggleMenu() {
-    const drawer = document.getElementById('menuDrawer');
-    const overlay = document.getElementById('menuOverlay');
-    const isOpen = drawer.classList.contains('open');
-    if (isOpen) {
-      drawer.classList.remove('open');
-      overlay.style.display = 'none';
+function toggleMenu() {
+  const drawer = document.getElementById('menuDrawer');
+  const overlay = document.getElementById('menuOverlay');
+
+  const isOpen = drawer.classList.contains('open');
+
+  if (isOpen) {
+    drawer.classList.remove('open');
+    overlay.style.display = 'none';
+  } else {
+    drawer.classList.add('open');
+    overlay.style.display = 'block';
+  }
+}
+
+function openMenuSection(section) {
+  toggleMenu();
+
+  if (section === 'app') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (section === 'game') {
+    alert('🎮 ဂိမ်းအသစ်များ မကြာမီ ထည့်သွင်းပေးပါမည်။');
+  } else if (section === 'port') {
+    openModal('Developer Portfolio', '📌', 'Projects',
+      'Developer Projects နှင့် Source Code များ။', 
+      'https://github.com/paoh50311');
+  } else if (section === 'auburn') {
+    openModal('About Store', 'ℹ️', 'Store Information',
+      'PA.O APP STORE သည် ပအိုဝ်ႏနည်းပညာများ ဖွံ့ဖြိုးတိုးတက်စေရန် ဖန်တီးထားခြင်းဖြစ်သည်။', '#');
+  } else if (section === 'contact') {
+    openModal('Contact', '📞', 'Developer Contact',
+      'GitHub: github.com/paoh50311',
+      'https://github.com/paoh50311');
+  } else if (section === 'privacy') {
+    openModal('Privacy Policy', '🔒', 'Privacy',
+      'အသုံးပြုသူများ၏ ကိုယ်ရေးအချက်အလက် လုံခြုံရေးကို အလေးထားပါသည်။', '#');
+  } else if (section === 'about') {
+    openModal('About Us', '👥', 'Developer',
+      'Developed by HtunOfficial9',
+      'https://github.com/paoh50311');
+  }
+}
+
+function setCategory(cat, btn) {
+  currentCategory = cat;
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  btn.classList.add('active');
+  filterApps();
+}
+
+function filterApps() {
+  const q = document.getElementById('search').value.toLowerCase();
+
+  document.querySelectorAll('.app').forEach(card => {
+    const matchesSearch = card.dataset.name.toLowerCase().includes(q);
+    const matchesCat =
+      currentCategory === 'all' ||
+      card.dataset.category === currentCategory;
+
+    card.style.display =
+      matchesSearch && matchesCat ? 'flex' : 'none';
+  });
+}
+
+function openModal(title, icon, tag, desc, link) {
+  document.getElementById('mTitle').innerText = title;
+  document.getElementById('mIcon').innerText = icon;
+  document.getElementById('mTag').innerText = tag;
+  document.getElementById('mDesc').innerText = desc;
+  document.getElementById('mLink').href = link;
+
+  document.getElementById('appModal').style.display = 'flex';
+}
+
+function closeModal(event) {
+  if (event && event.target !== document.getElementById('appModal')) {
+    return;
+  }
+
+  document.getElementById('appModal').style.display = 'none';
+}
+
+async function shareStore() {
+  const storeUrl = 'https://paoh50311.github.io/Pa-OAPP-STORE/';
+  const shareData = {
+    title: 'PA.O APP STORE',
+    text: 'ပအိုဝ်ႏ Android Apps များကို ဒီမှာ အခမဲ့ Download ရယူနိုင်ပါသည်။',
+    url: storeUrl
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(storeUrl);
+      alert('Store Link ကို Copy လုပ်ပြီးပါပြီ။');
     } else {
-      drawer.classList.add('open');
-      overlay.style.display = 'block';
+      prompt('Store Link ကို Copy လုပ်ပါ။', storeUrl);
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      prompt('Store Link ကို Copy လုပ်ပါ။', storeUrl);
     }
   }
-
-  function openMenuSection(section) {
-    toggleMenu();
-    if (section === 'app') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (section === 'game') {
-      alert('🎮 မကြာမီ ဂိမ်းအသစ်များ ထပ်မံထည့်သွင်းပေးပါမည်။');
-    } else if (section === 'port') {
-      openModal('3. Port / Projects', '📌', 'Developer Portfolio', 'ဤနေရာတွင် Developer ၏ ကိုယ်ပိုင် Source Code များ၊ Portfolio နှင့် Open Source Project များ ပါဝင်ပါသည်။', '#');
-    } else if (section === 'auburn') {
-      openModal('4. Auburn (About)', 'ℹ️', 'Store Information', 'PA.O App Store သည် ပအိုဝ်ႏလူမျိုးများနှင့် ဖုန်းအသုံးပြုသူများအတွက် အသုံးဝင်သော ဆော့ဖ်ဝဲများကို စုစည်းပေးထားသော နေရာတစ်ခု ဖြစ်ပါသည်။', '#');
-    } else if (section === 'contact') {
-      openModal('5. Contact', '📞', 'Developer Contact', 'ဆက်သွယ်ရန်:\n• GitHub: github.com/paoh50311\n• Facebook & Social Links များမှတဆင့် ဆက်သွယ်နိုင်ပါသည်။', 'https://github.com/paoh50311');
-    } else if (section === 'privacy') {
-      openModal('6. Privacy Policy', '🔒', 'Security & Privacy', 'ဤ App Store တွင် တင်ထားသော ဆော့ဖ်ဝဲများသည် အသုံးပြုသူများ၏ ကိုယ်ရေးအချက်အလက် လုံခြုံရေးကို အထူးအလေးထားဆောင်ရွက်ထားပါသည်။', '#');
-    } else if (section === 'about') {
-      openModal('7. About Us', '👥', 'Developer Profile', 'PA.O App Store ကို HtunOfficial9 မှ ပအိုဝ်ႏစာပေနှင့် နည်းပညာ ဖွံ့ဖြိုးတိုးတက်စေရန် ရည်ရွယ်၍ ဖန်တီးထားခြင်း ဖြစ်ပါသည်။', 'https://github.com/paoh50311');
-    }
   }
-
-  function setCategory(cat, btn) {
-    currentCategory = cat;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    filterApps();
-  }
-
-  function filterApps() {
-    const q = document.getElementById('search').value.toLowerCase();
-    document.querySelectorAll('.app').forEach(card => {
-      const matchesSearch = card.dataset.name.toLowerCase().includes(q);
-      const matchesCat = currentCategory === 'all' || card.dataset.category === currentCategory;
-      card.style.display = (matchesSearch && matchesCat) ? 'flex' : 'none';
-    });
-  }
-
-  function openModal(title, icon, tag, desc, link) {
-    document.getElementById('mTitle').innerText = title;
-    document.getElementById('mIcon').innerText = icon;
-    document.getElementById('mTag').innerText = tag;
-    document.getElementById('mDesc').innerText = desc;
-    document.getElementById('mLink').href = link;
-    document.getElementById('appModal').style.display = 'flex';
-  }
-
-  function closeModal() {
-    document.ge
+  </script>
