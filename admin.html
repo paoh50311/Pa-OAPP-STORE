@@ -74,6 +74,7 @@ const firebaseConfig = {apiKey: "...",
   messagingSenderId: "...",
   appId: "..."
 };
+ 
   apiKey: "YOUR_API_KEY",
   authDomain: "YOUR_AUTH_DOMAIN",
   projectId: "YOUR_PROJECT_ID",
@@ -128,7 +129,7 @@ auth.onAuthStateChanged(user => {
       placeholder="Admin Email">
     <input id="adminPassword" type="password"
       placeholder="Password">
-    <button onclick="adminLogin()">Login</button>
+    <button type="button" onclick="adminLogin()">Login</button>
     <p id="loginMessage"></p>
   </div>
 </div>
