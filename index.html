@@ -4,8 +4,8 @@
   <meta name="google-site-verification" content="8yKdrahaS5iT5zCIkeqx1BLmP2LRfYg-NdVyONH8LEM" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PA.O APP STORE - Download Pa'O Android Apps including Pa'O Calendar, Smart ID, and Thai-PaO Translator.">
-  <meta name="keywords" content="PaO App Store, PaO Calendar, Smart ID, Thai PaO Translator, PaO Android Apps, HtunOfficial9">
+  <meta name="description" content="PA.O APP STORE - Download Pa'O Android Apps including Pa'O Calendar, Smart ID, Thai-PaO Translator, and Pa-O Key.">
+  <meta name="keywords" content="PaO App Store, PaO Calendar, Smart ID, Thai PaO Translator, PaO Key, HtunOfficial9">
   <title>PA.O APP STORE</title>
   <style>
     :root {
@@ -70,11 +70,7 @@
       justify-content: center;
       font-size: 22px;
       cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .menu-toggle:active {
-      transform: scale(0.95);
+      z-index: 1002;
     }
 
     .brand {
@@ -618,7 +614,7 @@
     </div>
   </div>
 
-  <!-- App 4: Pa-O Key -->
+  <!-- App 4: Pa-O Key (Fixed Download Link) -->
   <div class="card app" data-name="pa-o key keyboard ပအိုဝ်း ကီးဘုတ်" data-category="tools">
     <div class="app-icon">⌨️</div>
     <div class="app-info">
@@ -628,8 +624,8 @@
       <div class="tag">Android App · Keyboard</div>
       <div class="app-desc">ပအိုဝ်ႏစာပေ ရေးသားရန်အတွက် အဆင်ပြေလွယ်ကူသော ကိုယ်ပိုင် Pa-O Keyboard App ဖြစ်ပါသည်။</div>
       <div class="card-actions">
-        <a class="download" href="https://github.com/paoh50311/pao-key/releases/latest/download/PaKey-v1.0.5-release.apk">⬇ Download APK</a>
-        <button class="details-btn" onclick="openModal('Pa-O Key', '⌨️', 'Android App · Keyboard', 'ပအိုဝ်ႏစာပေများကို ဖုန်းထဲတွင် အလွယ်တကူ ရေးသားနိုင်ရန် ဖန်တီးထားသော ပအိုဝ်ႏကီးဘုတ် App ဖြစ်ပါသည်။ အသုံးပြုရ လွယ်ကူပြီး စာလုံးပေါင်းသတ်ပုံ မှန်ကန်စေရန် အထောက်အကူပြုပါသည်။', 'https://github.com/paoh50311/pao-key/releases/latest/download/PaKey-v1.0.5-release.apk')">Details</button>
+        <a class="download" href="https://github.com/paoh50311/pao-key/releases/download/v1.0.5/PaKey-v1.0.5-release.apk">⬇ Download APK</a>
+        <button class="details-btn" onclick="openModal('Pa-O Key', '⌨️', 'Android App · Keyboard', 'ပအိုဝ်ႏစာပေများကို ဖုန်းထဲတွင် အလွယ်တကူ ရေးသားနိုင်ရန် ဖန်တီးထားသော ပအိုဝ်ႏကီးဘုတ် App ဖြစ်ပါသည်။ အသုံးပြုရ လွယ်ကူပြီး စာလုံးပေါင်းသတ်ပုံ မှန်ကန်စေရန် အထောက်အကူပြုပါသည်။', 'https://github.com/paoh50311/pao-key/releases/download/v1.0.5/PaKey-v1.0.5-release.apk')">Details</button>
       </div>
     </div>
   </div>
@@ -695,4 +691,6 @@
       const matchesCat = currentCategory === 'all' || card.dataset.category === currentCategory;
       card.style.display = (matchesSearch && matchesCat) ? 'flex' : 'none';
     });
- 
+  }
+
+  function openModal(title, icon, tag, desc, link)
