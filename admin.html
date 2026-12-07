@@ -62,14 +62,83 @@ footer{
 }
 </style>
 </head>
+ 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {apiKey: "...",
+  authDomain: "...",
+  projectId: "...",
+  storageBucket: "...",
+  messagingSenderId: "...",
+  appId: "..."
+};
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function adminLogin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Logging in...";
+
+  auth.signInWithEmailAndPassword(email, password)
+    .catch(error => {
+      message.textContent = "Login မအောင်မြင်ပါ: " + error.message;
+    });
+}
+
+auth.onAuthStateChanged(user => {
+  document.getElementById("loginBox").hidden = !!user;
+  document.getElementById("dashboard").hidden = !user;
+});
+</script>
+ 
 <body>
 
 <header>
 <h2>PA.O APP STORE</h2>
 <p>ADMIN DASHBOARD</p>
 </header>
-
-<div class="container">
+<div id="loginBox" class="container">
+  <div class="card">
+    <h3>🔐 Admin Login</h3>
+    <input id="adminEmail" type="email"
+      placeholder="Admin Email">
+    <input id="adminPassword" type="password"
+      placeholder="Password">
+    <button onclick="adminLogin()">Login</button>
+    <p id="loginMessage"></p>
+  </div>
+</div>
+<div id="loginBox" class="container">
+  <div class="card">
+    <h3>🔐 Admin Login</h3>
+    <input id="adminEmail" type="email"
+      placeholder="Admin Email"
+      style="width:100%;padding:14px;margin:8px 0;border-radius:8px;">
+    <input id="adminPassword" type="password"
+      placeholder="Password"
+      style="width:100%;padding:14px;margin:8px 0;border-radius:8px;">
+    <button onclick="adminLogin()"
+      style="width:100%;padding:14px;background:#22c55e;color:white;border:0;border-radius:8px;font-weight:bold;">
+      Login
+    </button>
+    <p id="loginMessage"></p>
+  </div>
+</div>
+ 
+<div class="container" id="dashboard" hidden>
 <h3>Dashboard Overview</h3>
 
 <div class="grid">
