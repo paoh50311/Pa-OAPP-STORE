@@ -499,6 +499,49 @@
       color: var(--accent-green);
       text-decoration: none;
     }
+   
+.hero-banner {
+  overflow: hidden;
+}
+
+.hero-text {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #ef4444,
+    #eab308,
+    #22c55e,
+    #3b82f6
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    heroMarquee 14s linear infinite,
+    rainbowText 5s linear infinite;
+}
+
+@keyframes heroMarquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes rainbowText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+ 
   </style>
 </head>
 <body>
