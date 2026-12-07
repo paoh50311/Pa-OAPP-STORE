@@ -41,7 +41,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 18px 20px;
+      padding: 16px 20px;
       background: rgba(13, 19, 33, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -51,13 +51,39 @@
       align-items: center;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Menu Toggle Button (Hamburger) */
+    .menu-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--gold-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
     .brand {
       display: flex;
       flex-direction: column;
     }
 
     .logo {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.5px;
       color: var(--gold-primary);
@@ -72,8 +98,8 @@
 
     .subtitle {
       color: var(--text-muted);
-      font-size: 12px;
-      margin-top: 3px;
+      font-size: 11px;
+      margin-top: 2px;
     }
 
     .share-store-btn {
@@ -91,6 +117,84 @@
     .share-store-btn:hover {
       background: var(--gold-primary);
       color: #090d16;
+    }
+
+    /* Slide-out Menu Drawer */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 1000;
+    }
+
+    .menu-drawer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      background: #121929;
+      border-right: 1px solid var(--border-color);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+      z-index: 1001;
+    }
+
+    .menu-drawer.open {
+      transform: translateX(0);
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .menu-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .menu-item:hover {
+      background: rgba(245, 196, 81, 0.1);
+      border-color: rgba(245, 196, 81, 0.3);
+      color: var(--gold-primary);
     }
 
     main {
@@ -414,12 +518,33 @@
 <body>
 
 <header>
-  <div class="brand">
-    <div class="logo">PA.O <span>APP STORE</span></div>
-    <div class="subtitle">Discover • Download • Enjoy</div>
+  <div class="header-left">
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <div class="brand">
+      <div class="logo">PA.O <span>APP STORE</span></div>
+      <div class="subtitle">Discover • Download • Enjoy</div>
+    </div>
   </div>
   <button class="share-store-btn" onclick="shareStore()">🔗 Share</button>
 </header>
+
+<!-- Slide-out Menu Drawer -->
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<div class="menu-drawer" id="menuDrawer">
+  <div class="menu-header">
+    <div class="logo">PA.O <span>STORE</span></div>
+    <button class="menu-close" onclick="toggleMenu()">✕</button>
+  </div>
+  <div class="menu-links">
+    <a href="#" class="menu-item" onclick="toggleMenu()">📱 1. App</a>
+    <a href="#" class="menu-item" onclick="toggleMenu()">🎮 2. Game</a>
+    <a href="#" class="menu-item" onclick="toggleMenu()">📌 3. Port</a>
+    <a href="#" class="menu-item" onclick="toggleMenu()">ℹ️ 4. Auburn</a>
+    <a href="#" class="menu-item" onclick="toggleMenu()">📞 5. Contact</a>
+    <a href="#" class="menu-item" onclick="toggleMenu()">🔒 6. Privacy Policy</a>
+    <a href="#" class="menu-item" onclick="toggleMenu()">👥 7. About Us</a>
+  </div>
+</div>
 
 <main>
   <!-- Welcome Banner -->
@@ -493,7 +618,8 @@
       </div>
     </div>
   </div>
-  <!-- App: Pa-O Key -->
+
+  <!-- App 4: Pa-O Key -->
   <div class="card app" data-name="pa-o key keyboard ပအိုဝ်း ကီးဘုတ်" data-category="tools">
     <div class="app-icon">⌨️</div>
     <div class="app-info">
@@ -515,7 +641,7 @@
     <div class="app-info">
       <div class="app-name">Coming Soon</div>
       <div class="tag">In Development</div>
-      <div class="app-desc">ပအိုဝ်ႏကီးဘုတ်နှင့် အခြားအသုံးဝင် App အသစ်များ မကြာမီ ထပ်မံထည့်သွင်းပေးပါမည်။</div>
+      <div class="app-desc">အခြားအသုံးဝင် App အသစ်များ မကြာမီ ထပ်မံထည့်သွင်းပေးပါမည်။</div>
     </div>
   </div>
 </main>
@@ -543,6 +669,19 @@
 <script>
   let currentCategory = 'all';
 
+  function toggleMenu() {
+    const drawer = document.getElementById('menuDrawer');
+    const overlay = document.getElementById('menuOverlay');
+    const isOpen = drawer.classList.contains('open');
+    if (isOpen) {
+      drawer.classList.remove('open');
+      overlay.style.display = 'none';
+    } else {
+      drawer.classList.add('open');
+      overlay.style.display = 'block';
+    }
+  }
+
   function setCategory(cat, btn) {
     currentCategory = cat;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -555,36 +694,4 @@
     document.querySelectorAll('.app').forEach(card => {
       const matchesSearch = card.dataset.name.toLowerCase().includes(q);
       const matchesCat = currentCategory === 'all' || card.dataset.category === currentCategory;
-      card.style.display = (matchesSearch && matchesCat) ? 'flex' : 'none';
-    });
-  }
-
-  function openModal(title, icon, tag, desc, link) {
-    document.getElementById('mTitle').innerText = title;
-    document.getElementById('mIcon').innerText = icon;
-    document.getElementById('mTag').innerText = tag;
-    document.getElementById('mDesc').innerText = desc;
-    document.getElementById('mLink').href = link;
-    document.getElementById('appModal').style.display = 'flex';
-  }
-
-  function closeModal() {
-    document.getElementById('appModal').style.display = 'none';
-  }
-
-  function shareStore() {
-    if (navigator.share) {
-      navigator.share({
-        title: 'PA.O APP STORE',
-        text: 'ပအိုဝ်ႏ Android Apps များကို တစ်နေရာတည်းတွင် အခမဲ့ ဒေါင်းလုဒ်ရယူပါ။',
-        url: window.location.href
-      });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert('Store Link ကို Copy ကူးပြီးပါပြီ!');
-    }
-  }
-</script>
-
-</body>
-</html>
+      card.style.d
