@@ -278,41 +278,18 @@
     }
 
     /* Running Chasing RGB LED Border Animation */
-    @keyframes rgbSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .card {
-      position: relative;
-      background: var(--bg-card);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      z-index: 1;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 20px;
-      background: conic-gradient(from 0deg, #22c55e, #ef4444, #eab308, #3b82f6, #22c55e);
-      z-index: -2;
-      animation: rgbSpin 3.5s linear infinite;
-    }
-
-    .card::after {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      z-index: -1;
-    }
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid #22c55e;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.12);
+}
 
     .app-icon {
       width: 72px;
