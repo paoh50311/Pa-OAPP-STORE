@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PA.O APP STORE - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+}
+header{
+ padding:22px 18px;
+ background:#111a30;
+ border-bottom:1px solid #263653;
+}
+header h2{margin:0;color:#22c55e}
+header p{color:#9ca3af;margin-bottom:0}
+.container{padding:18px}
+h3{color:#d1fae5}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#17243b;
+ border:1px solid #2b405f;
+ border-radius:14px;
+ padding:18px;
+}
+.card p{color:#9ca3af;margin:5px 0}
+.number{
+ font-size:28px;
+ font-weight:bold;
+ color:#22c55e;
+}
+.menu{
+ margin-top:20px;
+ display:grid;
+ gap:12px;
+}
+.menu button{
+ width:100%;
+ padding:16px;
+ border:1px solid #2b405f;
+ border-radius:12px;
+ background:#17243b;
+ color:white;
+ text-align:left;
+ font-size:16px;
+}
+.menu button:active{background:#24533d}
+footer{
+ text-align:center;
+ color:#64748b;
+ padding:25px;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>PA.O APP STORE</h2>
+<p>ADMIN DASHBOARD</p>
+</header>
+
+<div class="container">
+<h3>Dashboard Overview</h3>
+
+<div class="grid">
+<div class="card">
+<p>Total Apps</p>
+<div class="number">0</div>
+</div>
+
+<div class="card">
+<p>Total Downloads</p>
+<div class="number">0</div>
+</div>
+</div>
+
+<h3>Management</h3>
+
+<div class="menu">
+<button onclick="alert('Upload App - Coming Soon')">📤 Upload New App</button>
+<button onclick="alert('Manage Apps - Coming Soon')">📱 Manage Apps</button>
+<button onclick="alert('Update App - Coming Soon')">🔄 Update Apps</button>
+<button onclick="alert('User Management - Coming Soon')">👥 Users</button>
+<button onclick="alert('Settings - Coming Soon')">⚙️ Settings</button>
+</div>
+</div>
+
+<footer>
+PA.O APP STORE © 2026
+<br>Admin Panel
+</footer>
+
+</body>
+</html>
