@@ -541,7 +541,15 @@ line-height: 2;
   0% { background-position: 0% 50%; }
   100% { background-position: 300% 50%; }
 }
- 
+ .app-preview {
+  width: 110px;
+  height: 150px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-top: 12px;
+ }
   </style>
 </head>
 <body>
@@ -634,7 +642,50 @@ line-height: 2;
       </div>
     </div>
   </div>
+<!-- Khai Pao Chinese -->
+<div class="card app"
+data-name="khai pao chinese တရုတ်စကား ပအိုဝ်ႏ တရုတ်ဘာသာ"
+data-category="tools">
 
+  <div class="app-icon">🇨🇳</div>
+
+  <div class="app-info">
+
+    <div class="app-name">Khai Pao · တရုတ်စကား</div>
+
+    <div class="tag">Android App · v1.0.2</div>
+
+    <div class="app-desc">
+      ပအိုဝ်ႏနှင့် မြန်မာ နှစ်ဘာသာဖြင့်
+      တရုတ်စကား လေ့လာနိုင်သော App ဖြစ်ပါသည်။
+    </div>
+
+    <img
+      class="app-preview"
+      src="images/khai-pao-menu.jpg"
+      alt="Khai Pao App Screenshot">
+
+    <div class="card-actions">
+
+      <a class="download"
+      href="https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk">
+        ⬇ Download APK
+      </a>
+
+      <button class="details-btn"
+      onclick="openModal(
+        'Khai Pao · တရုတ်စကား',
+        '🇨🇳',
+        'Android App · v1.0.2',
+        'ပအိုဝ်ႏနှင့် မြန်မာ နှစ်ဘာသာဖြင့် တရုတ်စကားလုံး ၉၅ လုံး၊ လက်တွေ့စကားပြော ၁၂၂ ကြောင်း၊ Quiz ၁၂ ခုနှင့် အသံထွက် Offline လေ့လာနိုင်သော App ဖြစ်ပါသည်။',
+        'https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk'
+      )">
+        Details
+      </button>
+
+    </div>
+  </div>
+</div>
   <div class="card app" data-name="pa-o key keyboard ပအိုဝ်း ကီးဘုတ်" data-category="tools">
     <div class="app-icon">⌨️</div>
     <div class="app-info">
