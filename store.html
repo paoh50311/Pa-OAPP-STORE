@@ -16,34 +16,46 @@ input{width:100%;padding:13px;border-radius:12px;background:#192338;color:white;
 button{background:#e9b949;color:#111827;border:0;border-radius:10px;padding:12px;font-weight:bold}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#141d30;display:flex;justify-content:space-around;padding:10px}
 .nav button{background:none;color:white;font-size:12px;padding:8px}
-.page{display:none}
+.page{display:none;padding-bottom:65px}
 .page.active{display:block}
 .gallery{display:flex;gap:10px;overflow:auto;margin-top:12px}
 .gallery img{width:190px;height:340px;object-fit:cover;border-radius:12px}
 a{color:#f5c451}
+.app-icon{font-size:45px;margin-bottom:8px}
+.version{color:#22c55e;font-size:13px}
+.download{display:inline-block;text-decoration:none;margin-top:8px}
+.share-card{padding:12px 16px;background:#141d30}
+.share-card button{margin:3px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">PA.O APP STORE</div>
 <p>Discover • Download • Enjoy</p>
 </header>
-  <div class="share-card">
-  <h3>PA.O APP STORE</h3>
-  <button onclick="shareStore()">📤 Share</button>
-  <button onclick="shareFacebook()">Facebook</button>
-  <button onclick="shareTelegram()">Telegram</button>
-  <button onclick="copyStoreLink()">🔗 Copy Link</button>
-  </div>
+
+<div class="share-card">
+<h3>PA.O APP STORE</h3>
+<button onclick="shareStore()">📤 Share</button>
+<button onclick="shareFacebook()">Facebook</button>
+<button onclick="shareTelegram()">Telegram</button>
+<button onclick="copyStoreLink()">🔗 Copy Link</button>
+</div>
+
 <main>
+
 <section id="home" class="page active">
 <h2>🏠 Home</h2>
 <input placeholder="Search Apps..." oninput="search(this.value)">
+
+<!-- Pa'O Calendar -->
 <div class="card app">
 <h3>📅 Pa'O Calendar</h3>
 <p>Offline calendar with multiple language options.</p>
 <a href="https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk">
-<button>DOWNLOAD APK</button></a>
+<button>DOWNLOAD APK</button>
+</a>
 <div class="gallery">
 <img src="images/IMG_20261201_160121.jpg">
 <img src="images/IMG_20261201_160136.jpg">
@@ -53,15 +65,50 @@ a{color:#f5c451}
 <img src="images/IMG_20261201_160242.jpg">
 </div>
 </div>
+
+<!-- Khai Pao Chinese -->
+<div class="card app">
+<div class="app-icon">🇨🇳</div>
+<h3>📚 Khai Pao · တရုတ်စကား</h3>
+<p>ပအိုဝ်ႏ နှင့် မြန်မာ နှစ်ဘာသာဖြင့် တရုတ်စကား လေ့လာနိုင်သော App ဖြစ်ပါတယ်။</p>
+<p class="version">Version 1.0.2 • Education</p>
+<p>✅ တရုတ်စကားလုံး ၉၅ လုံး</p>
+<p>✅ လက်တွေ့စကားပြော ၁၂၂ ကြောင်း</p>
+<p>✅ Quiz ၁၂ ခု</p>
+<p>✅ တရုတ်အသံထွက် Offline</p>
+<a class="download" href="https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk">
+<button>⬇ DOWNLOAD APK</button>
+</a>
+<p>
+<a href="https://github.com/paoh50311/khai-pao-chinese/releases/latest" target="_blank">
+View GitHub Release
+</a>
+</p>
+<div class="gallery">
+<img src="images/khai-pao-menu.jpg" alt="Khai Pao App Menu">
+</div>
+</div>
+
 </section>
 
 <section id="apps" class="page">
 <h2>📱 All Apps</h2>
+
 <div class="card app">
-<h3>Pa'O Calendar</h3>
+<h3>📅 Pa'O Calendar</h3>
 <p>Calendar App</p>
 <a href="https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk">Download</a>
 </div>
+
+<div class="card app">
+<h3>📚 Khai Pao · တရုတ်စကား</h3>
+<p>Chinese Language Learning App</p>
+<p class="version">Version 1.0.2</p>
+<a href="https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk">
+<button>DOWNLOAD APK</button>
+</a>
+</div>
+
 </section>
 
 <section id="upload" class="page">
@@ -91,6 +138,7 @@ a{color:#f5c451}
 <p>Language: Myanmar / English</p>
 </div>
 </section>
+
 </main>
 
 <div class="nav">
@@ -102,7 +150,7 @@ a{color:#f5c451}
 </div>
 
 <script>
-  const storeUrl = "https://paoh50311.github.io/Pa-OAPP-STORE/store.html";
+const storeUrl = "https://paoh50311.github.io/Pa-OAPP-STORE/store.html";
 
 function shareStore() {
   if (navigator.share) {
@@ -125,7 +173,8 @@ function shareFacebook() {
 
 function shareTelegram() {
   window.open(
-    "https://t.me/share/url?url=" + encodeURIComponent(storeUrl) + "&text=" + encodeURIComponent("PA.O APP STORE"),
+    "https://t.me/share/url?url=" + encodeURIComponent(storeUrl) +
+    "&text=" + encodeURIComponent("PA.O APP STORE"),
     "_blank"
   );
 }
@@ -163,5 +212,6 @@ if (oldName) {
   if (welcome) welcome.innerText = "Welcome, " + oldName + "!";
 }
 </script>
-  </body>
-</html> 
+
+</body>
+</html>
