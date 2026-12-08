@@ -36,15 +36,15 @@
     "downloadUrl": "https://github.com/paoh50311/thai-pao-translator/releases/download/latest/Thai-PaO.apk"
   },
   {
-    "id": "khai-pao-chinese",
-    "name": "Khai Pao · တရုတ်စကား",
+    "id": "pao-",
+    "name": "PaO · တရုတ်စကား",
     "icon": "🇨🇳",
     "tag": "Android App · v1.0.2",
-    "category": "tools",
+    "category": "featured",
     "keywords": "khai pao chinese တရုတ်စကား ပအိုဝ်ႏ တရုတ်ဘာသာ",
     "shortDesc": "ပအိုဝ်ႏနှင့် မြန်မာ နှစ်ဘာသာဖြင့် တရုတ်စကား လေ့လာနိုင်သော App ဖြစ်ပါသည်။",
     "fullDesc": "ပအိုဝ်ႏနှင့် မြန်မာ နှစ်ဘာသာဖြင့် တရုတ်စကားလုံး ၉၅ လုံး၊ လက်တွေ့စကားပြော ၁၂၂ ကြောင်း၊ Quiz ၁၂ ခုနှင့် အသံထွက် Offline လေ့လာနိုင်သော App ဖြစ်ပါသည်။",
-    "screenshot": "images/Screenshot_2026-12-08-20-35-07-89_3f5c326a72cfb831ed8cf8f8ca58b.jpg",
+    "screenshot": "<div style=\"margin-top:12px;\">   <img     src=\"images/Screenshot_2026-12-08-20-35-07-89_3f5c326a72cfb831ed8cf8f8ca58b.jpg\"     alt=\"Khai Pao App Screenshot\"     style=\"width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid #293650;\"> </div>",
     "downloadUrl": "https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk"
   },
   {
