@@ -1,178 +1,490 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PA.O APP STORE - Admin</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0b1020;
- color:white;
-}
-header{
- padding:22px 18px;
- background:#111a30;
- border-bottom:1px solid #263653;
-}
-header h2{margin:0;color:#22c55e}
-header p{color:#9ca3af;margin-bottom:0}
-.container{padding:18px}
-h3{color:#d1fae5}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.card{
- background:#17243b;
- border:1px solid #2b405f;
- border-radius:14px;
- padding:18px;
-}
-.card p{color:#9ca3af;margin:5px 0}
-.number{
- font-size:28px;
- font-weight:bold;
- color:#22c55e;
-}
-.menu{
- margin-top:20px;
- display:grid;
- gap:12px;
-}
-.menu button{
- width:100%;
- padding:16px;
- border:1px solid #2b405f;
- border-radius:12px;
- background:#17243b;
- color:white;
- text-align:left;
- font-size:16px;
-}
-.menu button:active{background:#24533d}
-footer{
- text-align:center;
- color:#64748b;
- padding:25px;
- font-size:13px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - PA.O APP STORE</title>
+  <style>
+    :root {
+      --bg-dark: #000000;
+      --bg-card: #080c14;
+      --border-color: #1e293b;
+      --accent-green: #22c55e;
+      --danger-red: #ef4444;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 50px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 20px;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-size: 18px; font-weight: 800; color: var(--accent-green); }
+    .logo span { color: #fff; }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    main { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--accent-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: #030508;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-green); }
+    textarea { resize: vertical; min-height: 75px; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent-green);
+      color: #000;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-cancel {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid var(--border-color);
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .app-item {
+      background: #030508;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .app-item-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+    }
+    .app-item-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-item-sub { font-size: 12px; color: var(--accent-green); margin-top: 2px; }
+
+    .app-item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-edit {
+      background: rgba(59, 130, 246, 0.15); color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3); padding: 7px 12px; border-radius: 9px; font-size: 12px; cursor: pointer;
+    }
+    .btn-del {
+      background: rgba(239, 68, 68, 0.15); color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3); padding: 7px 12px; border-radius: 9px; font-size: 12px; cursor: pointer;
+    }
+
+    .status-toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 30px;
+      font-size: 13px; font-weight: 600; z-index: 999; display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6); border: 1px solid var(--accent-green);
+    }
+
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--accent-green); }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  </style>
 </head>
-<body> 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-<script>
-const firebaseConfig = {
- apiKey: "AIzaSyDPuiDFyneo7kpd8HI_l-Y78mTHP0bkS18",
-  authDomain: "credible-study-8g33w.firebaseapp.com",
-  projectId: "credible-study-8g33w",
-  storageBucket: "credible-study-8g33w.firebasestorage.app",
-  messagingSenderId: "78594553419",
-  appId: "1:78594553419:web:7e3f27b98ba86efd387fce"
-};
- 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-function adminLogin() {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("loginMessage");
-
-  message.textContent = "Logging in...";
-
-  auth.signInWithEmailAndPassword(email, password)
-    .then(userCredential => {
-      message.textContent = "Login အောင်မြင်ပါပြီ!";
-    })
-    .catch(error => {
-      message.textContent = "Login မအောင်မြင်ပါ: " + error.message;
-    });
-}
-
-auth.onAuthStateChanged(user => {
-  const loginBox = document.getElementById("loginBox");
-  const dashboard = document.getElementById("dashboard");
-
-  if (user) {
-    loginBox.hidden = true;
-    dashboard.hidden = false;
-  } else {
-    loginBox.hidden = false;
-    dashboard.hidden = true;
-  }
-});
- 
-</script> 
+<body>
 
 <header>
-<h2>PA.O APP STORE</h2>
-<p>ADMIN DASHBOARD</p>
+  <div class="logo">PA.O <span>ADMIN</span></div>
+  <div style="display:flex; gap:8px;">
+    <a href="index.html" class="btn-outline">🌐 View Store</a>
+    <button class="btn-outline" id="logoutBtn" style="display:none; color:#f87171;" onclick="logout()">Logout</button>
+  </div>
 </header>
-<div id="loginBox" class="container">
-  <div class="card">
-    <h3>🔐 Admin Login</h3>
-    <input id="adminEmail" type="email"
-      placeholder="Admin Email">
-    <input id="adminPassword" type="password"
-      placeholder="Password">
-    <button type="button" onclick="adminLogin()">Login</button>
-    <p id="loginMessage"></p>
+
+<main>
+  <!-- Login Section -->
+  <div class="panel" id="loginPanel">
+    <div class="panel-title">🔐 Admin Authentication</div>
+    <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; line-height:1.5;">
+      GitHub Repository ထဲက <b>apps.json</b> ကို တိုက်ရိုက် ပြင်ဆင်နိုင်ရန် GitHub Personal Access Token (PAT) ထည့်သွင်းပါ။ (Token ကို ဖုန်း Browser ထဲမှာပဲ လုံခြုံစွာ သိမ်းဆည်းပါမည်။)
+    </p>
+    <div class="form-group">
+      <label>GitHub Personal Access Token (ghp_... / github_pat_...)</label>
+      <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+    </div>
+    <button class="btn-primary" onclick="saveToken()">Connect & Open Dashboard</button>
   </div>
-</div>
-<div id="loginBox" class="container">
-  <div class="card">
-    <h3>🔐 Admin Login</h3>
-    <input id="adminEmail" type="email"
-      placeholder="Admin Email"
-      style="width:100%;padding:14px;margin:8px 0;border-radius:8px;">
-    <input id="adminPassword" type="password"
-      placeholder="Password"
-      style="width:100%;padding:14px;margin:8px 0;border-radius:8px;">
-    <button onclick="adminLogin()"
-      style="width:100%;padding:14px;background:#22c55e;color:white;border:0;border-radius:8px;font-weight:bold;">
-      Login
-    </button>
-    <p id="loginMessage"></p>
+
+  <!-- Dashboard Section -->
+  <div id="dashboardArea" style="display:none;">
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-num" id="totalCount">0</div>
+        <div class="stat-label">Total Apps</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="featuredCount">0</div>
+        <div class="stat-label">Featured</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="toolsCount">0</div>
+        <div class="stat-label">Tools & Lang</div>
+      </div>
+    </div>
+
+    <!-- Add / Edit Form -->
+    <div class="panel">
+      <div class="panel-title">
+        <span id="formTitle">➕ Add New App</span>
+      </div>
+      <input type="hidden" id="editIndex" value="-1">
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>App Name *</label>
+          <input type="text" id="appName" placeholder="ဥပမာ - Pa'O Calendar">
+        </div>
+        <div class="form-group">
+          <label>Icon (Emoji သို့မဟုတ် Image URL) *</label>
+          <input type="text" id="appIcon" placeholder="📱 သို့မဟုတ် https://...">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Tag / Version *</label>
+          <input type="text" id="appTag" placeholder="Android App · v1.0.0">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="appCategory">
+            <option value="featured">⭐ Featured Apps</option>
+            <option value="tools">🛠️ Tools & Language (More Apps)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Download APK Link *</label>
+        <input type="url" id="appDownload" placeholder="https://github.com/.../app.apk">
+      </div>
+
+      <div class="form-group">
+        <label>Screenshot Image Path / URL (Optional)</label>
+        <input type="text" id="appScreenshot" placeholder="images/screenshot.jpg (မထည့်လည်းရသည်)">
+      </div>
+
+      <div class="form-group">
+        <label>Search Keywords (Optional)</label>
+        <input type="text" id="appKeywords" placeholder="ဥပမာ - calendar ပြက္ခဒိန် pao">
+      </div>
+
+      <div class="form-group">
+        <label>Short Description (Card ပေါ်တွင် ပြမည့်စာ) *</label>
+        <textarea id="appShortDesc" placeholder="App အကြောင်း အတိုချုပ်..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Full Details (Details နှိပ်လျှင် ပြမည့်စာ)</label>
+        <textarea id="appFullDesc" placeholder="App အကြောင်း အသေးစိတ် ရှင်းလင်းချက်..."></textarea>
+      </div>
+
+      <button class="btn-primary" id="saveBtn" onclick="saveApp()">💾 Save & Publish to Store</button>
+      <button class="btn-cancel" id="cancelBtn" onclick="resetForm()">Cancel Edit</button>
+    </div>
+
+    <!-- App List -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>📱 Manage Existing Apps</span>
+        <button class="btn-outline" style="padding:4px 10px; font-size:12px;" onclick="loadAppsFromGitHub()">↻ Refresh</button>
+      </div>
+      <div id="adminAppList">Loading apps...</div>
+    </div>
   </div>
-</div>
- 
-<div class="container" id="dashboard" hidden>
-<h3>Dashboard Overview</h3>
+</main>
 
-<div class="grid">
-<div class="card">
-<p>Total Apps</p>
-<div class="number">0</div>
-</div>
+<div class="status-toast" id="toast"></div>
 
-<div class="card">
-<p>Total Downloads</p>
-<div class="number">0</div>
-</div>
-</div>
+<script>
+  const OWNER = 'paoh50311';
+  const REPO = 'Pa-OAPP-STORE';
+  const FILE_PATH = 'apps.json';
 
-<h3>Management</h3>
+  let appsData = [];
+  let fileSha = '';
 
-<div class="menu">
-<button onclick="alert('Upload App - Coming Soon')">📤 Upload New App</button>
-<button onclick="alert('Manage Apps - Coming Soon')">📱 Manage Apps</button>
-<button onclick="alert('Update App - Coming Soon')">🔄 Update Apps</button>
-<button onclick="alert('User Management - Coming Soon')">👥 Users</button>
-<button onclick="alert('Settings - Coming Soon')">⚙️ Settings</button>
-</div>
-</div>
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.borderColor = isError ? '#ef4444' : '#22c55e';
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
 
-<footer>
-PA.O APP STORE © 2026
-<br>Admin Panel
-</footer>
+  function getToken() {
+    return localStorage.getItem('pao_store_gh_token');
+  }
 
+  function saveToken() {
+    const val = document.getElementById('tokenInput').value.trim();
+    if (!val) return showToast('Token ထည့်သွင်းပါ!', true);
+    localStorage.setItem('pao_store_gh_token', val);
+    initDashboard();
+  }
+
+  function logout() {
+    localStorage.removeItem('pao_store_gh_token');
+    location.reload();
+  }
+
+  function initDashboard() {
+    const token = getToken();
+    if (!token) return;
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('dashboardArea').style.display = 'block';
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+    loadAppsFromGitHub();
+  }
+
+  // UTF-8 Base64 Encode/Decode for Burmese & Pa'O text
+  function utf8ToB64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function b64ToUtf8(str) {
+    return decodeURIComponent(escape(atob(str)));
+  }
+
+  async function loadAppsFromGitHub() {
+    const listEl = document.getElementById('adminAppList');
+    listEl.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Loading from GitHub...</p>';
+    try {
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}?t=${Date.now()}`, {
+        headers: {
+          'Authorization': `Bearer ${getToken()}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      });
+      if (!res.ok) throw new Error('Token မှားယွင်းနေပါသည် သို့မဟုတ် apps.json ဖိုင် မတွေ့ပါ။');
+      const data = await res.json();
+      fileSha = data.sha;
+      appsData = JSON.parse(b64ToUtf8(data.content.replace(/\n/g, '')));
+      renderAdminList();
+    } catch (err) {
+      listEl.innerHTML = `<p style="color:#f87171; font-size:13px;">❌ ${err.message}</p>`;
+    }
+  }
+
+  function renderAdminList() {
+    document.getElementById('totalCount').textContent = appsData.length;
+    document.getElementById('featuredCount').textContent = appsData.filter(a => a.category === 'featured').length;
+    document.getElementById('toolsCount').textContent = appsData.filter(a => a.category === 'tools').length;
+
+    const listEl = document.getElementById('adminAppList');
+    if (appsData.length === 0) {
+      listEl.innerHTML = '<p style="color:#94a3b8; font-size:13px;">App မရှိသေးပါ။ အပေါ်တွင် အသစ်ထည့်ပါ။</p>';
+      return;
+    }
+
+    listEl.innerHTML = appsData.map((app, index) => {
+      const iconHtml = app.icon.startsWith('http')
+        ? `<img src="${app.icon}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`
+        : app.icon;
+      return `
+        <div class="app-item">
+          <div class="app-item-left">
+            <div class="app-item-icon">${iconHtml}</div>
+            <div style="min-width:0;">
+              <div class="app-item-title">${app.name}</div>
+              <div class="app-item-sub">${app.tag} · [${app.category.toUpperCase()}]</div>
+            </div>
+          </div>
+          <div class="app-item-actions">
+            <button class="btn-edit" onclick="editApp(${index})">Edit</button>
+            <button class="btn-del" onclick="deleteApp(${index})">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function editApp(index) {
+    const app = appsData[index];
+    document.getElementById('editIndex').value = index;
+    document.getElementById('formTitle').textContent = `✏️ Edit: ${app.name}`;
+    document.getElementById('appName').value = app.name;
+    document.getElementById('appIcon').value = app.icon;
+    document.getElementById('appTag').value = app.tag;
+    document.getElementById('appCategory').value = app.category;
+    document.getElementById('appDownload').value = app.downloadUrl;
+    document.getElementById('appScreenshot').value = app.screenshot || '';
+    document.getElementById('appKeywords').value = app.keywords || '';
+    document.getElementById('appShortDesc').value = app.shortDesc;
+    document.getElementById('appFullDesc').value = app.fullDesc || '';
+
+    document.getElementById('saveBtn').textContent = '💾 Update App';
+    document.getElementById('cancelBtn').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('editIndex').value = '-1';
+    document.getElementById('formTitle').textContent = '➕ Add New App';
+    document.getElementById('appName').value = '';
+    document.getElementById('appIcon').value = '';
+    document.getElementById('appTag').value = '';
+    document.getElementById('appCategory').value = 'featured';
+    document.getElementById('appDownload').value = '';
+    document.getElementById('appScreenshot').value = '';
+    document.getElementById('appKeywords').value = '';
+    document.getElementById('appShortDesc').value = '';
+    document.getElementById('appFullDesc').value = '';
+    document.getElementById('saveBtn').textContent = '💾 Save & Publish to Store';
+    document.getElementById('cancelBtn').style.display = 'none';
+  }
+
+  async function saveApp() {
+    const name = document.getElementById('appName').value.trim();
+    const icon = document.getElementById('appIcon').value.trim() || '📱';
+    const tag = document.getElementById('appTag').value.trim();
+    const category = document.getElementById('appCategory').value;
+    const downloadUrl = document.getElementById('appDownload').value.trim();
+    const screenshot = document.getElementById('appScreenshot').value.trim();
+    const keywords = document.getElementById('appKeywords').value.trim() || name.toLowerCase();
+    const shortDesc = document.getElementById('appShortDesc').value.trim();
+    const fullDesc = document.getElementById('appFullDesc').value.trim() || shortDesc;
+
+    if (!name || !tag || !downloadUrl || !shortDesc) {
+      return showToast('အဓိက အချက်အလက်များ (*) ပြည့်စုံအောင် ဖြည့်ပါ!', true);
+    }
+
+    const newObj = {
+      id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      name, icon, tag, category, keywords, shortDesc, fullDesc, screenshot, downloadUrl
+    };
+
+    const editIndex = parseInt(document.getElementById('editIndex').value, 10);
+    if (editIndex >= 0) {
+      appsData[editIndex] = newObj;
+    } else {
+      appsData.unshift(newObj);
+    }
+
+    await pushToGitHub(editIndex >= 0 ? `Update ${name}` : `Add ${name}`);
+    resetForm();
+  }
+
+  async function deleteApp(index) {
+    const app = appsData[index];
+    if (!confirm(`"${app.name}" ကို ဖျက်မှာ သေချာပါသလား?`)) return;
+    appsData.splice(index, 1);
+    await pushToGitHub(`Delete ${app.name}`);
+  }
+
+  async function pushToGitHub(commitMsg) {
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    showToast('Saving to GitHub...');
+    try {
+      const contentEncoded = utf8ToB64(JSON.stringify(appsData, null, 2));
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${getToken()}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: contentEncoded,
+          sha: fileSha
+        })
+      });
+      if (!res.ok) throw new Error('GitHub သို့ Save မလုပ်နိုင်ပါ။ Token Permission စစ်ဆေးပါ။');
+      const result = await res.json();
+      fileSha = result.content.sha;
+      renderAdminList();
+      showToast('✅ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ! (စက္ကန့် ၃၀ ခန့်အတွင်း Store တွင် ပေါ်ပါမည်)');
+    } catch (err) {
+      showToast(`❌ ${err.message}`, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  initDashboard();
 </script>
 </body>
 </html>
