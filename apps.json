@@ -1,5 +1,17 @@
 [
   {
+    "id": "pao-",
+    "name": "PaO.ခယ်ႏလိတ်",
+    "icon": "🇨🇳",
+    "tag": "Android App · v1.0.2",
+    "category": "tools",
+    "keywords": "khai pao, chinese, တရုတ်စာ, ပအိုဝ်ႏ, dictionary",
+    "shortDesc": "တရုတ်ဘာသာစကားကို ပအိုဝ်ႏဘာသာဖြင့် လေ့လာသင်ယူနိုင်သော App ဖြစ်ပါသည်။",
+    "fullDesc": "Khai Pao သည် တရုတ်ဘာသာစကားကို ပအိုဝ်ႏဘာသာဖြင့် လေ့လာနိုင်သော App ဖြစ်ပါသည်။\n\n• Chinese - PaO\n• Pinyin\n• Offline Book\n• Phrasebook\n• AI Tutor",
+    "screenshot": "images/Screenshot_2026-12-08-20-35-07-89_3f5c326a72cfb831ed8cf8f8ca58b.jpg",
+    "downloadUrl": "https://github.com/paoh50311/khai-pao-chinese/releases/latest/download/khai-pao-chinese-v1.0.2.apk"
+  },
+  {
     "id": "pao-calendar",
     "name": "Pa'O Calendar",
     "icon": "📅",
