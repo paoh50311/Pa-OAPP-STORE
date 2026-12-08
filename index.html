@@ -600,105 +600,14 @@ line-height: 2;
     <button class="tab-btn" onclick="setCategory('tools', this)">🛠️ Tools & Language</button>
   </div>
 
-  <h2 class="section-title">⭐ Featured Apps</h2>
-
-  <div class="card app" data-name="pa'o calendar calendar ပြက္ခဒိန်" data-category="featured">
-    <div class="app-icon">📅</div>
-    <div class="app-info">
-      <div class="app-name">Pa'O Calendar</div>
-      <div class="tag">Android App · Offline</div>
-      <div class="app-desc">Offline calendar with multiple language options (ပအိုဝ်ႏ၊ မြန်မာ၊ အင်္ဂလိပ် ပြက္ခဒိန်).</div>
-      <div class="card-actions">
-        <a class="download" href="https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk">⬇ Download APK</a>
-        <button class="details-btn" onclick="openModal('Pa\'O Calendar', '📅', 'Android App · Offline', 'အင်တာနက်မလိုဘဲ (Offline) အသုံးပြုနိုင်သော ပအိုဝ်ႏပြက္ခဒိန် App ဖြစ်ပါသည်။', 'https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk')">Details</button>
-      </div>
-    </div>
+  <div id="featuredSection">
+    <h2 class="section-title">⭐ Featured Apps</h2>
+    <div id="featuredList"></div>
   </div>
 
-  <div class="card app" data-name="smart id စာရွက်စိတ် မှတ်ပုံတင်" data-category="featured">
-    <div class="app-icon">🪪</div>
-    <div class="app-info">
-      <div class="app-name">Smart ID</div>
-      <div class="tag">Android App · v1.0.12</div>
-      <div class="app-desc">ကိုယ်ပိုင် ID Profile၊ PIN Lock၊ LED Theme နှင့် 3D Design ပါဝင်သော App။</div>
-      <div class="card-actions">
-        <a class="download" href="https://github.com/paoh50311/sarywet-eit/releases/latest/download/smart-id-debug.apk">⬇ Download APK</a>
-        <button class="details-btn" onclick="openModal('Smart ID', '🪪', 'Android App · v1.0.12', 'မိမိ၏ ကိုယ်ပိုင် ID Profile နှင့် အချက်အလက်များကို လုံခြုံစွာ သိမ်းဆည်းနိုင်သော App ဖြစ်ပါသည်။', 'https://github.com/paoh50311/sarywet-eit/releases/latest/download/smart-id-debug.apk')">Details</button>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="section-title">📱 More Apps</h2>
-
-  <div class="card app" data-name="thai pao translator ဘာသာပြန် ထိုင်း ပအိုဝ်း" data-category="tools">
-    <div class="app-icon">🌐</div>
-    <div class="app-info">
-      <div class="app-name">Thai-PaO Translator</div>
-      <div class="tag">Android App · Thai ↔ PaO</div>
-      <div class="app-desc">ထိုင်း ↔ ပအိုဝ်ႏ ဘာသာပြန် App။ စာ၊ ကင်မရာဓာတ်ပုံနှင့် အသံဖြင့် ဘာသာပြန်နိုင်သည်။</div>
-      <div class="card-actions">
-        <a class="download" href="https://github.com/paoh50311/thai-pao-translator/releases/download/latest/Thai-PaO.apk">⬇ Download APK</a>
-        <button class="details-btn" onclick="openModal('Thai-PaO Translator', '🌐', 'Android App · Thai ↔ PaO', 'ထိုင်းဘာသာနှင့် ပအိုဝ်ႏဘာသာကို အပြန်အလှန် ဘာသာပြန်ဆိုနိုင်သော App ဖြစ်ပါသည်။', 'https://github.com/paoh50311/thai-pao-translator/releases/download/latest/Thai-PaO.apk')">Details</button>
-      </div>
-    </div>
-  </div>
-<!-- Khai Pao Chinese -->
-<div class="card app"
-data-name="khai pao chinese တရုတ်စကား ပအိုဝ်ႏ တရုတ်ဘာသာ"
-data-category="tools">
-
-  <div class="app-icon">🇨🇳</div>
-
-  <div class="app-info">
-
-    <div class="app-name">Khai Pao · တရုတ်စကား</div>
-
-    <div class="tag">Android App · v1.0.2</div>
-
-    <div class="app-desc">
-      ပအိုဝ်ႏနှင့် မြန်မာ နှစ်ဘာသာဖြင့်
-      တရုတ်စကား လေ့လာနိုင်သော App ဖြစ်ပါသည်။
-    </div>
-
-    <div style="margin-top:12px;">
-  <img
-    src="images/Screenshot_2026-12-08-20-35-07-89_3f5c326a72cfb831ed8cf8f8ca58b.jpg"
-    alt="Khai Pao App Screenshot"
-    style="width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid #293650;">
-    </div>
-
-    <div class="card-actions">
-
-      <a class="download"
-      href="https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk">
-        ⬇ Download APK
-      </a>
-
-      <button class="details-btn"
-      onclick="openModal(
-        'Khai Pao · တရုတ်စကား',
-        '🇨🇳',
-        'Android App · v1.0.2',
-        'ပအိုဝ်ႏနှင့် မြန်မာ နှစ်ဘာသာဖြင့် တရုတ်စကားလုံး ၉၅ လုံး၊ လက်တွေ့စကားပြော ၁၂၂ ကြောင်း၊ Quiz ၁၂ ခုနှင့် အသံထွက် Offline လေ့လာနိုင်သော App ဖြစ်ပါသည်။',
-        'https://github.com/paoh50311/khai-pao-chinese/releases/download/v1.0.2/khai-pao-chinese-v1.0.2.apk'
-      )">
-        Details
-      </button>
-
-    </div>
-  </div>
-</div>
-  <div class="card app" data-name="pa-o key keyboard ပအိုဝ်း ကီးဘုတ်" data-category="tools">
-    <div class="app-icon">⌨️</div>
-    <div class="app-info">
-      <div class="app-name">Pa-O Key</div>
-      <div class="tag">Android App · Keyboard</div>
-      <div class="app-desc">ပအိုဝ်ႏစာပေ ရေးသားရန်အတွက် အဆင်ပြေလွယ်ကူသော ကိုယ်ပိုင် Pa-O Keyboard App ဖြစ်ပါသည်။</div>
-      <div class="card-actions">
-        <a class="download" href="https://github.com/paoh50311/pao-key/releases/download/v1.0.5/PaKey-v1.0.5-release.apk">⬇ Download APK</a>
-        <button class="details-btn" onclick="openModal('Pa-O Key', '⌨️', 'Android App · Keyboard', 'ပအိုဝ်ႏစာပေများကို ဖုန်းထဲတွင် အလွယ်တကူ ရေးသားနိုင်ရန် ဖန်တီးထားသော ပအိုဝ်ႏကီးဘုတ် App ဖြစ်ပါသည်။', 'https://github.com/paoh50311/pao-key/releases/download/v1.0.5/PaKey-v1.0.5-release.apk')">Details</button>
-      </div>
-    </div>
+  <div id="moreSection">
+    <h2 class="section-title">📱 More Apps</h2>
+    <div id="moreList"></div>
   </div>
 
   <div class="card app" data-name="more apps coming soon" data-category="tools">
@@ -843,4 +752,57 @@ async function shareStore() {
     }
   }
   }
+  async function loadStoreApps() {
+  try {
+    const res = await fetch('apps.json?t=' + Date.now());
+    const apps = await res.json();
+    const featuredList = document.getElementById('featuredList');
+    const moreList = document.getElementById('moreList');
+    featuredList.innerHTML = '';
+    moreList.innerHTML = '';
+
+    apps.forEach(app => {
+      const iconHtml = app.icon.startsWith('http')
+        ? `<img src="${app.icon}" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">`
+        : app.icon;
+
+      const screenshotHtml = app.screenshot
+        ? `<div style="margin-top:12px;"><img src="${app.screenshot}" alt="${app.name}" style="width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid #293650;"></div>`
+        : '';
+
+      const safeTitle = app.name.replace(/'/g, "\\'");
+      const safeTag = app.tag.replace(/'/g, "\\'");
+      const safeDesc = (app.fullDesc || app.shortDesc).replace(/'/g, "\\'").replace(/\n/g, ' ');
+
+      const cardHtml = `
+        <div class="card app" data-name="${(app.keywords + ' ' + app.name).toLowerCase()}" data-category="${app.category}">
+          <div class="app-icon">${iconHtml}</div>
+          <div class="app-info">
+            <div class="app-name">${app.name}</div>
+            <div class="tag">${app.tag}</div>
+            <div class="app-desc">${app.shortDesc}</div>
+            ${screenshotHtml}
+            <div class="card-actions">
+              <a class="download" href="${app.downloadUrl}">⬇ Download APK</a>
+              <button class="details-btn" onclick="openModal('${safeTitle}', '${app.icon}', '${safeTag}', '${safeDesc}', '${app.downloadUrl}')">Details</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (app.category === 'featured') {
+        featuredList.insertAdjacentHTML('beforeend', cardHtml);
+      } else {
+        moreList.insertAdjacentHTML('beforeend', cardHtml);
+      }
+    });
+
+    if (typeof filterApps === 'function') filterApps();
+  } catch (e) {
+    console.error('Failed to load apps:', e);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadStoreApps);
+
   </script>
