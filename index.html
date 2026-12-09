@@ -823,6 +823,127 @@ async function shareStore() {
       await navigator.clipboard.writeText(storeUrl);
       alert('Store Link ကို Copy လုပ်ပြီးပါပြီ။');
     }
+<script>
+  
+  let currentCategory = 'all';
+
+function toggleMenu() {
+  const drawer = document.getElementById('menuDrawer');
+  if (drawer) drawer.classList.toggle('active');
+}
+
+function openMenuSection(section) {
+  const drawer = document.getElementById('menuDrawer');
+  if (drawer) drawer.classList.remove('active');
+
+  if (section === 'app' || section === 'apps') {
+    setCategory('all');
+    document.getElementById('featuredSection')?.scrollIntoView({
+      behavior: 'smooth'
+    });
+    return;
+  }
+
+  const target = document.getElementById(section);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function setCategory(cat, btn) {
+  currentCategory = cat || 'all';
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    const activeTab = document.querySelector(
+      `.tab[data-category="${currentCategory}"]`
+    );
+    if (activeTab) activeTab.classList.add('active');
+  }
+
+  filterApps();
+}
+
+function filterApps() {
+  const searchBox =
+    document.getElementById('searchInput') ||
+    document.querySelector('input[type="search"]') ||
+    document.querySelector('.search-box input');
+
+  const keyword = searchBox
+    ? searchBox.value.toLowerCase().trim()
+    : '';
+
+  document.querySelectorAll('.card.app').forEach(card => {
+    const name = (card.dataset.name || '').toLowerCase();
+    const category = card.dataset.category || 'tools';
+
+    const matchesSearch = name.includes(keyword);
+    const matchesCategory =
+      currentCategory === 'all' ||
+      category === currentCategory;
+
+    card.style.display =
+      matchesSearch && matchesCategory ? '' : 'none';
+  });
+}
+
+function openModal(title, icon, tag, desc, link) {
+  const modal = document.getElementById('appModal');
+  if (!modal) return;
+
+  document.getElementById('mIcon').textContent = icon || '📱';
+  document.getElementById('mTitle').textContent = title || '';
+  document.getElementById('mTag').textContent = tag || '';
+  document.getElementById('mDesc').textContent = desc || '';
+
+  const downloadLink = document.getElementById('mLink');
+  if (downloadLink) {
+    downloadLink.href = link || '#';
+  }
+
+  modal.classList.add('active');
+  modal.style.display = 'flex';
+}
+
+function closeModal(event) {
+  if (
+    event &&
+    event.target &&
+    event.target.id !== 'appModal' &&
+    !event.target.classList.contains('close-modal')
+  ) {
+    return;
+  }
+
+  const modal = document.getElementById('appModal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  }
+}
+
+async function shareStore() {
+  const storeUrl = 'https://paoh50311.github.io/Pa-OAPP-STORE/';
+
+  const shareData = {
+    title: 'PA.O APP STORE',
+    text: 'ပအိုဝ်ႏ Android Apps များကို ဒီမှာ အခမဲ့ Download ရယူနိုင်ပါသည်။',
+    url: storeUrl
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(storeUrl);
+      alert('Store Link ကို Copy လုပ်ပြီးပါပြီ။');
+    }
   } catch (error) {
     if (error.name !== 'AbortError') {
       prompt('Store Link ကို Copy လုပ်ပါ။', storeUrl);
@@ -831,42 +952,62 @@ async function shareStore() {
 }
 
 async function loadStoreApps() {
-  try {
-    const res = await fetch('apps.json?t=' + Date.now());
-    if (!res.ok) throw new Error('apps.json ဖတ်မရပါ');
+  const featuredList = document.getElementById('featuredList');
+  const moreList = document.getElementById('moreList');
 
-    const apps = await res.json();
-    const featuredList = document.getElementById('featuredList');
-    const moreList = document.getElementById('moreList');
+  if (!featuredList || !moreList) {
+    console.error('App List နေရာများကို ရှာမတွေ့ပါ။');
+    return;
+  }
+
+  try {
+    const response = await fetch('apps.json?t=' + Date.now());
+
+    if (!response.ok) {
+      throw new Error('apps.json ဖတ်မရပါ');
+    }
+
+    const apps = await response.json();
+
+    if (!Array.isArray(apps)) {
+      throw new Error('apps.json ပုံစံမှားနေပါသည်');
+    }
 
     featuredList.innerHTML = '';
     moreList.innerHTML = '';
 
     apps.forEach(app => {
-      const name = app.name || 'Unknown App';
-      const icon = app.icon || '📱';
-      const tag = app.tag || 'Android App';
-      const desc = app.shortDesc || '';
-      const fullDesc = app.fullDesc || desc;
-      const category = app.category || 'tools';
-      const key = (app.keywords || '') + ' ' + name;
+      const name = String(app.name || 'Unknown App');
+      const icon = String(app.icon || '📱');
+      const tag = String(app.tag || 'Android App');
+      const desc = String(app.shortDesc || '');
+      const fullDesc = String(app.fullDesc || desc);
+      const category = String(app.category || 'tools');
+      const keywords = String(app.keywords || '');
+      const downloadUrl =
+        app.downloadUrl || app.download || app.link || '#';
 
-      const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;',
-        '"': '&quot;', "'": '&#39;'
-      })[c]);
+      const escapeHTML = value =>
+        String(value ?? '').replace(/[&<>"']/g, char => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[char]);
 
       const iconHtml = icon.startsWith('http')
-        ? `<img src="${escapeHTML(icon)}" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">`
+        ? `<img src="${escapeHTML(icon)}" alt="${escapeHTML(name)}" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">`
         : escapeHTML(icon);
 
       const screenshotHtml = app.screenshot
-        ? `<img class="app-preview" src="${escapeHTML(app.screenshot)}" alt="${escapeHTML(name)}">`
+        ? `<img class="app-preview" src="${escapeHTML(app.screenshot)}" alt="${escapeHTML(name)}" loading="lazy">`
         : '';
 
       const card = document.createElement('div');
       card.className = 'card app';
-      card.dataset.name = key.toLowerCase();
+      card.dataset.name =
+        (name + ' ' + keywords).toLowerCase();
       card.dataset.category = category;
 
       card.innerHTML = `
@@ -877,15 +1018,29 @@ async function loadStoreApps() {
           <div class="app-desc">${escapeHTML(desc)}</div>
           ${screenshotHtml}
           <div class="card-actions">
-            <a class="download" href="${escapeHTML(app.downloadUrl || '#')}" target="_blank" rel="noopener">⬇ Download APK</a>
-            <button class="details-btn">Details</button>
+            <a class="download"
+               href="${escapeHTML(downloadUrl)}"
+               target="_blank"
+               rel="noopener noreferrer">
+               ⬇ Download APK
+            </a>
+            <button class="details-btn" type="button">
+              Details
+            </button>
           </div>
         </div>
       `;
 
-      card.querySelector('.details-btn').addEventListener('click', () => {
-        openModal(name, icon.startsWith('http') ? '📱' : icon, tag, fullDesc, app.downloadUrl || '#');
-      });
+      card.querySelector('.details-btn').addEventListener(
+        'click',
+        () => openModal(
+          name,
+          icon.startsWith('http') ? '📱' : icon,
+          tag,
+          fullDesc,
+          downloadUrl
+        )
+      );
 
       if (category === 'featured') {
         featuredList.appendChild(card);
@@ -898,11 +1053,24 @@ async function loadStoreApps() {
 
   } catch (error) {
     console.error('Store Error:', error);
-    document.getElementById('moreList').innerHTML =
+
+    featuredList.innerHTML =
       '<p class="app-desc">App များဖတ်မရပါ။ apps.json ကို စစ်ဆေးပါ။</p>';
+
+    moreList.innerHTML = '';
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadStoreApps);
-</script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadStoreApps();
 
+  const searchBox =
+    document.getElementById('searchInput') ||
+    document.querySelector('input[type="search"]') ||
+    document.querySelector('.search-box input');
+
+  if (searchBox) {
+    searchBox.addEventListener('input', filterApps);
+  }
+});
+  </script>
