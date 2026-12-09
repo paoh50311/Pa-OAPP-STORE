@@ -1,5 +1,17 @@
 [
   {
+    "id": "pao-calendar",
+    "name": "PaO-Calendar",
+    "icon": "📅",
+    "tag": "v2 1",
+    "category": "featured",
+    "keywords": "PaO-Calendar.apkထွားမွူးနီꩻထွားနေင်ႏမဲ့လာမဲ့အဆင်ႏပြေႏဗာႏအမဲဥ်ႏသꩻဆွော့လꩻဒျာႏသနယ်နောႏ",
+    "shortDesc": "PaO-Calendar.apkဆော့ဝဲကေားထွင်ႏသား(ခွန်အေးထွန်း)",
+    "fullDesc": "PaO-Calendar.apkဆော့ဝဲ Update တသာထန်ႏယင်းလဲဥ်းနော",
+    "screenshot": "",
+    "downloadUrl": "https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk"
+  },
+  {
     "id": "pao-",
     "name": "PaO.ခယ်ႏလိတ်",
     "icon": "🇨🇳",
