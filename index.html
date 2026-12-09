@@ -775,56 +775,7 @@ async function shareStore() {
       const safeDesc = (app.fullDesc || app.shortDesc).replace(/'/g, "\\'").replace(/\n/g, ' ');
 
       const cardHtml = `
-      const appKey = getAppKey(app);
-      
-        <div class="card app" data-name="${(app.keywords + ' ' + app.name).toLowerCase()}" data-category="${app.category}">
-          <div class="app-icon">${iconHtml}</div>
-          <div class="app-info">
-            <div class="app-name">${app.name}</div>
-            <div class="tag">${app.tag}</div>
-            <div class="app-desc">${app.shortDesc}</div>
-            <div class="app-stats" data-app-key="${appKey}" style="font-size:12px;opacity:0.85;margin-top:6px;">
-  Views: <span class="stat-views">0</span> · Downloads: <span class="stat-downloads">0</span>
-</div>
-
-            ${screenshotHtml}
-            <div class="card-actions">
-              <a class="download" href="${app.downloadUrl}">⬇ Download APK</a>
-              <button class="details-btn" onclick="openModal('${safeTitle}', '${app.icon}', '${safeTag}', '${safeDesc}', '${app.downloadUrl}')">Details</button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      if (app.category === 'featured') {
-        const cardEl = (app.category === 'featured' ? featuredList : moreList).firstElementChild;
-if (cardEl) {
-  const viewSpan = cardEl.querySelector('.stat-views');
-  const dlSpan = cardEl.querySelector('.stat-downloads');
-  const dlLink = cardEl.querySelector('a.download');
-
-  updateCounter('views', appKey, true).then(v => {
-    if (viewSpan) viewSpan.textContent = v.toLocaleString();
-  });
-
-  updateCounter('downloads', appKey, false).then(d => {
-    if (dlSpan) dlSpan.textContent = d.toLocaleString();
-  });
-
-  if (dlLink) {
-    dlLink.addEventListener('click', async () => {
-      const updated = await updateCounter('downloads', appKey, true);
-      if (dlSpan) dlSpan.textContent = updated.toLocaleString();
-    });
-  }
-}
-
-        featuredList.insertAdjacentHTML('beforeend', cardHtml);
-      } else {
-        moreList.insertAdjacentHTML('beforeend', cardHtml);
-      }
-    });
-    const COUNTER_NS = "pao_app_store_v1";
+      const COUNTER_NS = "pao_app_store_v1";
 const COUNTER_API = "https://api.counterapi.dev/v1";
 
 function getAppKey(app) {
@@ -857,6 +808,73 @@ async function updateCounter(metric, key, increment = true) {
   }
 }
 
+async function loadStoreApps() {
+  try {
+    const res = await fetch('apps.json?t=' + Date.now());
+    const apps = await res.json();
+    const featuredList = document.getElementById('featuredList');
+    const moreList = document.getElementById('moreList');
+    featuredList.innerHTML = '';
+    moreList.innerHTML = '';
+
+    apps.forEach(app => {
+      const iconHtml = app.icon.startsWith('http')
+        ? `<img src="${app.icon}" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">`
+        : app.icon;
+
+      const screenshotHtml = app.screenshot
+        ? `<div style="margin-top:12px;"><img src="${app.screenshot}" alt="${app.name}" style="width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid #293650;"></div>`
+        : '';
+
+      const safeTitle = app.name.replace(/'/g, "\\'");
+      const safeTag = app.tag.replace(/'/g, "\\'");
+      const safeDesc = (app.fullDesc || app.shortDesc).replace(/'/g, "\\'").replace(/\n/g, ' ');
+      const appKey = getAppKey(app);
+
+      const cardHtml = `
+        <div class="card app" data-name="${(app.keywords + ' ' + app.name).toLowerCase()}" data-category="${app.category}">
+          <div class="app-icon">${iconHtml}</div>
+          <div class="app-info">
+            <div class="app-name">${app.name}</div>
+            <div class="tag">${app.tag}</div>
+            <div class="app-desc">${app.shortDesc}</div>
+            <div class="app-stats" data-app-key="${appKey}" style="font-size:12px;opacity:0.85;margin-top:6px;">
+              Views: <span class="stat-views">0</span> · Downloads: <span class="stat-downloads">0</span>
+            </div>
+            ${screenshotHtml}
+            <div class="card-actions">
+              <a class="download" href="${app.downloadUrl}">⬇ Download APK</a>
+              <button class="details-btn" onclick="openModal('${safeTitle}', '${app.icon}', '${safeTag}', '${safeDesc}', '${app.downloadUrl}')">Details</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const targetList = app.category === 'featured' ? featuredList : moreList;
+      targetList.insertAdjacentHTML('beforeend', cardHtml);
+
+      const cardEl = targetList.lastElementChild;
+      if (cardEl) {
+        const viewSpan = cardEl.querySelector('.stat-views');
+        const dlSpan = cardEl.querySelector('.stat-downloads');
+        const dlLink = cardEl.querySelector('a.download');
+
+        updateCounter('views', appKey, true).then(v => {
+          if (viewSpan) viewSpan.textContent = v.toLocaleString();
+        });
+
+        updateCounter('downloads', appKey, false).then(d => {
+          if (dlSpan) dlSpan.textContent = d.toLocaleString();
+        });
+
+        if (dlLink) {
+          dlLink.addEventListener('click', async () => {
+            const updated = await updateCounter('downloads', appKey, true);
+            if (dlSpan) dlSpan.textContent = updated.toLocaleString();
+          });
+        }
+      }
+    });
 
     if (typeof filterApps === 'function') filterApps();
   } catch (e) {
@@ -865,5 +883,6 @@ async function updateCounter(metric, key, increment = true) {
 }
 
 document.addEventListener('DOMContentLoaded', loadStoreApps);
-
-  </script>
+</script>
+</body>
+</html>
