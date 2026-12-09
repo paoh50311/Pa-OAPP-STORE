@@ -775,12 +775,18 @@ async function shareStore() {
       const safeDesc = (app.fullDesc || app.shortDesc).replace(/'/g, "\\'").replace(/\n/g, ' ');
 
       const cardHtml = `
+      const appKey = getAppKey(app);
+      
         <div class="card app" data-name="${(app.keywords + ' ' + app.name).toLowerCase()}" data-category="${app.category}">
           <div class="app-icon">${iconHtml}</div>
           <div class="app-info">
             <div class="app-name">${app.name}</div>
             <div class="tag">${app.tag}</div>
             <div class="app-desc">${app.shortDesc}</div>
+            <div class="app-stats" data-app-key="${appKey}" style="font-size:12px;opacity:0.85;margin-top:6px;">
+  Views: <span class="stat-views">0</span> · Downloads: <span class="stat-downloads">0</span>
+</div>
+
             ${screenshotHtml}
             <div class="card-actions">
               <a class="download" href="${app.downloadUrl}">⬇ Download APK</a>
@@ -791,11 +797,66 @@ async function shareStore() {
       `;
 
       if (app.category === 'featured') {
+        const cardEl = (app.category === 'featured' ? featuredList : moreList).firstElementChild;
+if (cardEl) {
+  const viewSpan = cardEl.querySelector('.stat-views');
+  const dlSpan = cardEl.querySelector('.stat-downloads');
+  const dlLink = cardEl.querySelector('a.download');
+
+  updateCounter('views', appKey, true).then(v => {
+    if (viewSpan) viewSpan.textContent = v.toLocaleString();
+  });
+
+  updateCounter('downloads', appKey, false).then(d => {
+    if (dlSpan) dlSpan.textContent = d.toLocaleString();
+  });
+
+  if (dlLink) {
+    dlLink.addEventListener('click', async () => {
+      const updated = await updateCounter('downloads', appKey, true);
+      if (dlSpan) dlSpan.textContent = updated.toLocaleString();
+    });
+  }
+}
+
         featuredList.insertAdjacentHTML('beforeend', cardHtml);
       } else {
         moreList.insertAdjacentHTML('beforeend', cardHtml);
       }
     });
+    const COUNTER_NS = "pao_app_store_v1";
+const COUNTER_API = "https://api.counterapi.dev/v1";
+
+function getAppKey(app) {
+  const raw = app.id || app.slug || app.name || "app";
+  return raw.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+}
+
+function localCountKey(metric, key) {
+  return `${COUNTER_NS}:${metric}:${key}`;
+}
+
+async function updateCounter(metric, key, increment = true) {
+  const localKey = localCountKey(metric, key);
+  const currentLocal = Number(localStorage.getItem(localKey) || 0);
+  const url = increment
+    ? `${COUNTER_API}/${COUNTER_NS}/${key}-${metric}/up`
+    : `${COUNTER_API}/${COUNTER_NS}/${key}-${metric}`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("Counter fetch failed");
+    const data = await res.json();
+    const val = typeof data.count === "number" ? data.count : currentLocal;
+    localStorage.setItem(localKey, String(val));
+    return val;
+  } catch (_) {
+    const next = increment ? currentLocal + 1 : currentLocal;
+    localStorage.setItem(localKey, String(next));
+    return next;
+  }
+}
+
 
     if (typeof filterApps === 'function') filterApps();
   } catch (e) {
