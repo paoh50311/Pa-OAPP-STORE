@@ -1,5 +1,17 @@
 [
   {
+    "id": "-",
+    "name": "ဆော့ဝဲစာအုပ် (ဆော့ဝဲလိတ်အုပ်)",
+    "icon": "📱",
+    "tag": "v1.0.1",
+    "category": "featured",
+    "keywords": "ဆော့ဝဲစာအုပ်",
+    "shortDesc": "ဆော့ဝဲစာအုပ် ဆော့ဝဲရေးနည်းလေ့လာလို့ရအောင်ဖန်တီးပေးထားပါဗျာ",
+    "fullDesc": "ဆော့ဝဲရေးနည်းပုံစံအမျိုးမျိုးစုံလင်စွာထည့်ပေးထားပါ လိုအပ်သူတွေအတွက်အဆင်ပြေစေမယ်",
+    "screenshot": "",
+    "downloadUrl": "https://github.com/paoh50311/-/releases/latest/download/SoftwareBook-android.apk"
+  },
+  {
     "id": "thai-pao-translator",
     "name": "Thai-PaO ဘာႏသာႏပြန်ႏ",
     "icon": "🌐",
