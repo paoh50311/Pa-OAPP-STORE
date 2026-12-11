@@ -36,15 +36,15 @@
     "downloadUrl": "https://github.com/paoh50311/PaO-Calendar-App/releases/latest/download/PaO-Calendar.apk"
   },
   {
-    "id": "khai-pao-chinese",
-    "name": "PaO ခယ်ႏလိတ်",
+    "id": "pao-mm-chinese",
+    "name": "PaO-MM-CHINESE",
     "icon": "🇨🇳",
     "tag": "Android App · v1.0.2",
     "category": "tools",
-    "keywords": "PaO Chinese ခယ်ႏငဝ်း တရုတ်ဘာသာ",
-    "shortDesc": "ပအိုဝ်ႏနှင့် တရုတ်ဘာသာစကား လေ့လာရန်",
-    "fullDesc": "PaO ခယ်ႏလိတ် App ဖြစ်ပါသည်။",
-    "screenshot": "images/Screenshot_2026-12-08-20-35-07-89_3f5c326a72cfb831ed8cf8f8ca58b.jpg",
+    "keywords": "PaO MM Chinese ဘာသာပြန်app",
+    "shortDesc": "ပအိုဝ်ႏနှင့်မြန်မာ တရုတ်ဘာသာစကား လေ့လာရန်",
+    "fullDesc": "PAO-MM-CHINESE App ဖြစ်ပါသည်။",
+    "screenshot": "",
     "downloadUrl": "https://github.com/paoh50311/khai-pao-chinese/releases/latest/download/khai-pao-chinese-v1.0.2.apk"
   },
   {
