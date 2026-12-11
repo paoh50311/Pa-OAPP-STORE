@@ -12,14 +12,14 @@
     "downloadUrl": "https://github.com/paoh50311/-/releases/latest/download/SoftwareBook-android.apk"
   },
   {
-    "id": "thai-pao-translator",
-    "name": "Thai-PaO ဘာႏသာႏပြန်ႏ",
+    "id": "thai-pao-mm-",
+    "name": "Thai-PaO-MMဘာသာပြန်",
     "icon": "🌐",
     "tag": "v1.0.23",
     "category": "featured",
-    "keywords": "Thai PaO Translator ဘာသာပြန် အသံ ဘာသာစကား",
-    "shortDesc": "ထိုင်း ↔ ပအိုဝ်ႏ ဘာသာပြန် App",
-    "fullDesc": "Thai-PaO ဘာသာပြန် App ဖြင့် ထိုင်းနှင့် ပအိုဝ်ႏ ဘာသာစကားများကို ဘာသာပြန်နိုင်ပါသည်။",
+    "keywords": "Thai PaO-MM Translator ဘာသာပြန် အသံ ဘာသာစကား",
+    "shortDesc": "ထိုင်း↔ပအိုဝ်ႏ~မြန်မာ ဘာသာပြန် App",
+    "fullDesc": "Thai-PaO-MM ဘာသာပြန် App ဖြင့် မြန်မာ နှင့် ထိုင်းနှင့် ပအိုဝ်ႏ ဘာသာစကားများကို ဘာသာပြန်နိုင်ပါသည်။",
     "screenshot": "",
     "downloadUrl": "https://github.com/paoh50311/thai-pao-translator/releases/download/latest/Thai-PaO.apk"
   },
