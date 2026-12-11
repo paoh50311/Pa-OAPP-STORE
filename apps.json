@@ -48,14 +48,14 @@
     "downloadUrl": "https://github.com/paoh50311/khai-pao-chinese/releases/latest/download/khai-pao-chinese-v1.0.2.apk"
   },
   {
-    "id": "smart-id",
-    "name": "Smart ID",
+    "id": "-id",
+    "name": "မှတ်ပုံတင် ID",
     "icon": "🪪",
     "tag": "Android App",
     "category": "featured",
-    "keywords": "Smart ID မှတ်ပုံတင်",
-    "shortDesc": "Smart ID Android App",
-    "fullDesc": "Smart ID App ဖြစ်ပါသည်။",
+    "keywords": "Smart ID မှတ်ပုံတင် စာရွက်စာတမ်းများဖြည့်လိုက်ရုံပါပဲ",
+    "shortDesc": "မှတ်ပုံတင်IDအိမ်ထောင်စုဇယားများဒီAppကိုလွယ်ကူစွာဖြစ်သိမ်းစည်းနှိင်ပါတယ်",
+    "fullDesc": "ကိုယ်တိုင်ဖြည့်သွင်းဖို့အချိန်မရှိAiနှင့်လဲအဆင်ပြေပါတယ် ဒါမှမဟုတ်ဖုန်းထဲကပုံ Image လဲရပါတယ်နော် Google account လုံခြုံစွာထားနိုင်ပါတယ် စာရွက်စာတမ်းများ သယ်သွားသယ်လာစရာမလိုတော့ပါ",
     "screenshot": "",
     "downloadUrl": "https://github.com/paoh50311/sarywet-eit/releases/latest/download/smart-id-debug.apk"
   },
